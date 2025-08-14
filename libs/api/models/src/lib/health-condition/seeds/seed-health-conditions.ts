@@ -147,15 +147,13 @@ const incompatibilitiesData = [
   { conditionId: 'gravidanza_3_trimestre', incompatibleWithId: 'gravidanza_2_trimestre' },
 ];
 
-
-
 async function seed() {
   const dataSource = new DataSource({
     type: 'postgres',
     host: 'localhost',
     port: 5432,
-    username: 'utente',
-    password: 'utente123',
+    username: 'postgres',
+    password: 'manu123',
     database: 'nextcart',
     entities: ['libs/api/models/src/**/*.entity.{ts,js}'],
     synchronize: false,

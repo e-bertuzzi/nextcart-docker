@@ -24,7 +24,7 @@ import {
   ProductCategoryAllergen,
   ProductAllergen,
   ProductClaim,
-  ProductDiet
+  ProductDiet,
 } from '@nextcart/models';
 import { AuthModule } from '@nextcart/api-auth';
 import { ProfileModule } from '@nextcart/profile';
@@ -36,21 +36,21 @@ import { ActivityModule } from '@nextcart/activity';
 import { PhysicalActivityModule } from '@nextcart/physical-activity';
 import { DietConsumerChoiceModule } from '@nextcart/diet-consumer-choices';
 import { ConsumerHealthConditionModule } from '@nextcart/consumer-health-condition';
-import { ProductModule } from '@nextcart/product'
+import { ProductModule } from '@nextcart/product';
 import { ProductCategoryModule } from '@nextcart/product-category';
 import { ClaimModule } from '@nextcart/claim';
 import { AllergenModule } from '@nextcart/allergen';
 import { NutritionalInformationModule } from '@nextcart/nutritional-information';
- 
+
 @Module({
   imports: [
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: 'localhost', // o IP del DB
-      port: 5432,
-      username: 'utente',
-      password: 'utente123',
-      database: 'nextcart',
+      host: process.env.DATABASE_HOST || 'localhost',
+      port: parseInt(process.env.DATABASE_PORT || '5432', 10),
+      username: process.env.DATABASE_USER || 'postgres',
+      password: process.env.DATABASE_PASSWORD || 'manu123',
+      database: process.env.DATABASE_NAME || 'nextcart',
       entities: [
         Consumer,
         HealthCondition,
@@ -74,12 +74,13 @@ import { NutritionalInformationModule } from '@nextcart/nutritional-information'
         ProductAllergen,
         ProductClaim,
         ProductDiet,
-        DietConsumerChoice
+        DietConsumerChoice,
       ],
       synchronize: true,
       logging: true,
       logger: 'advanced-console',
     }),
+
     AuthModule,
     ProfileModule,
     HealthConditionModule,
